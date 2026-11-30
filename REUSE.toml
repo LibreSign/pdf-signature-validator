@@ -14,9 +14,12 @@ path = [
     "README.md",
     "composer.json",
     "composer.lock",
+    "patches.json",
+    "patches.lock.json",
     "deptrac.yaml",
     "tests/Fixtures/certs/self-signed-cert.pem",
     "tests/Fixtures/pdfs/real_jsignpdf_level1.pdf",
+    "tests/Fixtures/pdfs/ecdsa-*.pdf",
     "tests/Fixtures/pdfs/real_pyhanko_approval_then_certification.pdf",
     "tests/Fixtures/pdfs/real_pyhanko_certification_then_approval.pdf",
     "tests/Fixtures/pdfs/small_valid-signed.pdf",
@@ -34,3 +37,9 @@ path = ".github/workflows/reuse.yml"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2022 Free Software Foundation Europe e.V. <https://fsfe.org>"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "patches/phpseclib/2319-ecdsa-cms.patch"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexis Pedraja and phpseclib contributors"
+SPDX-License-Identifier = "MIT"

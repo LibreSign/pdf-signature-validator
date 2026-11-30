@@ -1,0 +1,17 @@
+{
+    "_hash": "55f7f04ba3d3d10fbc3085aaf2e581c2b37c7b43738e0bef2405764421e1f37d",
+    "patches": {
+        "phpseclib/phpseclib": [
+            {
+                "package": "phpseclib/phpseclib",
+                "description": "Support id-ecPublicKey in CMS SignerInfo (phpseclib #2319, LibreSign #9700)",
+                "url": "patches/phpseclib/2319-ecdsa-cms.patch",
+                "sha256": "6c9f2ec86a5500d4b1ea0bdb0f511f580b3365aa98fecba71a9f8499fc3b3eb2",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:patches.json"
+                }
+            }
+        ]
+    }
+}
