@@ -185,7 +185,20 @@ startxref
      */
     public static function signedPdfIntegrityProvider(): iterable
     {
-        foreach (['small_valid-signed.pdf', 'real_jsignpdf_level1.pdf'] as $fixture) {
+        yield 'ECDSA id-ecPublicKey with corrupted signature value' => [
+            'ecdsa-id-ec-public-key-invalid-signature.pdf',
+            'intact',
+            ValidationState::SIGNATURE_INVALID,
+            true,
+            false,
+        ];
+
+        foreach ([
+            'small_valid-signed.pdf',
+            'real_jsignpdf_level1.pdf',
+            'ecdsa-sha256.pdf',
+            'ecdsa-id-ec-public-key.pdf',
+        ] as $fixture) {
             $expectsTimestamp = $fixture === 'real_jsignpdf_level1.pdf';
             yield $fixture . ' is intact' => [
                 $fixture,

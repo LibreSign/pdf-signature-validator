@@ -1,0 +1,7 @@
+{
+    "patches": {
+        "phpseclib/phpseclib": {
+            "Support id-ecPublicKey in CMS SignerInfo (phpseclib #2319, LibreSign #9700)": "patches/phpseclib/2319-ecdsa-cms.patch"
+        }
+    }
+}
