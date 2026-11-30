@@ -41,6 +41,13 @@ Composer Patches is a development dependency here. This patch is applied
 when this repository is the Composer root, not when it is installed as
 a library; LibreSign applies the same patch in its 3rdparty root.
 
+For a fresh checkout, `composer install` applies the patch automatically.
+If dependencies were already installed before the plugin was added, run
+`composer install` followed by `composer patches-repatch` to reinstall and
+patch the existing phpseclib package. This extra step is not needed for
+a fresh installation. Note that repatching discards local changes to
+patched dependencies.
+
 The ECDSA PDF regression fixtures were generated using a synthetic P-256
 self-signed certificate with digitalSignature key usage and an OpenSSL CMS
 detached SHA-256 signature. The alternative fixture changes only
