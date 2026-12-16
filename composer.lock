@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba886ec5c55c6a0b8c3e1548bb110c7f",
+    "content-hash": "e11513b6a6eab708d6549843d7618901",
     "packages": [
         {
             "name": "paragonie/constant_time_encoding",
@@ -1580,7 +1580,10 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.2"
+        "php": "^8.2",
+        "ext-ctype": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*"
     },
     "platform-dev": {},
     "platform-overrides": {

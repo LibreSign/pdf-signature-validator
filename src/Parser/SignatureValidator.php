@@ -134,10 +134,10 @@ final class SignatureValidator
      */
     private function extractSignedContent(string $pdfContent, array $byteRange): string
     {
-        $data1Start = $byteRange['offset1'] ?? 0;
-        $data1Length = $byteRange['length1'] ?? 0;
-        $data2Start = $byteRange['offset2'] ?? 0;
-        $data2End = $byteRange['length2'] ?? strlen($pdfContent);
+        $data1Start = $byteRange['offset1'];
+        $data1Length = $byteRange['length1'];
+        $data2Start = $byteRange['offset2'];
+        $data2End = $byteRange['length2'];
 
         $data1 = substr($pdfContent, $data1Start, $data1Length);
         $data2 = substr($pdfContent, $data2Start, $data2End - $data2Start);

@@ -97,7 +97,7 @@ final class PdfCrossReferenceReader
             }
         }
 
-        return $trailer === null ? null : [$offsets, $trailer, $compressed];
+        return [$offsets, $trailer, $compressed];
     }
 
     /**

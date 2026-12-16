@@ -11,6 +11,9 @@
   ],
   "require": {
     "php": "^8.2",
+    "ext-ctype": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
     "phpseclib/phpseclib": "^4.0",
     "signerphp/pdf-core": "^0.1.2 || ^0.2.0"
   },
