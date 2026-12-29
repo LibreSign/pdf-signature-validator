@@ -11,6 +11,7 @@ use LibreSign\PdfSignatureValidator\Model\ValidationReason;
 use LibreSign\PdfSignatureValidator\Model\ValidationResult;
 use LibreSign\PdfSignatureValidator\Model\ValidationState;
 use phpseclib4\File\CMS\SignedData;
+use phpseclib4\File\CMS\SignedData\Signer;
 
 /**
  * Validates PDF signatures cryptographically.
@@ -72,9 +73,18 @@ final class SignatureValidator
 
         try {
             $cms = SignedData::load($binarySignature);
-            $cms->attach($this->extractSignedContent($pdfContent, $byteRange));
-            if ($cms->validateSignature(false)) {
-                return new ValidationResult(ValidationState::SIGNATURE_VALID);
+            $stream = $this->everySignerHasSignedAttributes($cms)
+                ? $this->openSignedContentStream($pdfContent, $byteRange)
+                : null;
+            try {
+                $cms->attach($stream ?? $this->extractSignedContent($pdfContent, $byteRange));
+                if ($cms->validateSignature(false)) {
+                    return new ValidationResult(ValidationState::SIGNATURE_VALID);
+                }
+            } finally {
+                if ($stream !== null) {
+                    fclose($stream);
+                }
             }
         } catch (\Throwable) {
             return new ValidationResult(
@@ -143,6 +153,54 @@ final class SignatureValidator
         $data2 = substr($pdfContent, $data2Start, $data2End - $data2Start);
 
         return $data1 . $data2;
+    }
+
+    /**
+     * phpseclib hashes an attached stream for the messageDigest attribute. A signer without
+     * signed attributes signs the content itself, and phpseclib reads that from a string only.
+     */
+    private function everySignerHasSignedAttributes(SignedData $cms): bool
+    {
+        /** @var list<Signer> $signers */
+        $signers = $cms->getSigners();
+        foreach ($signers as $signer) {
+            if ($signer->listSignedAttrs() === []) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Copies the signed byte ranges into a temporary stream. Attached as a string, the document
+     * becomes part of the CMS structure, which phpseclib then encodes and decodes as a whole:
+     * that takes many times the size of the PDF in memory.
+     *
+     * @param array{offset1:int,length1:int,offset2:int,length2:int} $byteRange
+     * @return resource|null null when the stream cannot be written
+     */
+    private function openSignedContentStream(string $pdfContent, array $byteRange)
+    {
+        $stream = fopen('php://temp', 'w+b');
+        if ($stream === false) {
+            return null;
+        }
+
+        $ranges = [
+            [$byteRange['offset1'], $byteRange['length1']],
+            [$byteRange['offset2'], $byteRange['length2'] - $byteRange['offset2']],
+        ];
+        foreach ($ranges as [$offset, $length]) {
+            $part = substr($pdfContent, $offset, $length);
+            if (fwrite($stream, $part) !== strlen($part)) {
+                fclose($stream);
+
+                return null;
+            }
+        }
+
+        return $stream;
     }
 
     private function toOpenSslAlgorithm(string $algorithm): int
