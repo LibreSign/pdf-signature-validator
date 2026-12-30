@@ -43,10 +43,6 @@ final class SignatureByteRangeReader
             $ranges[] = ['offset' => $offset, 'length' => $length];
         }
 
-        if ($ranges === []) {
-            throw new RuntimeException('The signature /ByteRange does not contain any signed spans.');
-        }
-
         return $ranges;
     }
 }
