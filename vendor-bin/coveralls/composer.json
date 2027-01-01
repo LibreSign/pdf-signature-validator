@@ -1,0 +1,11 @@
+{
+  "require-dev": {
+    "php-coveralls/php-coveralls": "^2.9"
+  },
+  "config": {
+    "platform": {
+      "php": "8.2"
+    },
+    "sort-packages": true
+  }
+}
