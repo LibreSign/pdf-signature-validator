@@ -12,6 +12,7 @@ updates:
   - package-ecosystem: composer
     directories:
       - /
+      - /vendor-bin/coveralls
       - /vendor-bin/deptrac
       - /vendor-bin/infection
       - /vendor-bin/php-cs-fixer
